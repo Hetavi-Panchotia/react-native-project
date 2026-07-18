@@ -24,6 +24,11 @@ export default function DrawerLayout(){
         title : "Clipboard",
         drawerLabel : "Clipboard"
       }}/>
+
+      <Drawer.Screen name="surveyPreview" options={{
+        title : "Survey Preview",
+        drawerLabel : "Survey Preview"
+      }}/>
       
     </Drawer>
   )
