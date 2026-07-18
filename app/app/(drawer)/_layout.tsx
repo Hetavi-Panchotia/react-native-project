@@ -19,6 +19,11 @@ export default function DrawerLayout(){
         title : "Location",
         drawerLabel : "Location"
       }}/>
+
+      <Drawer.Screen name="clipboard" options={{
+        title : "Clipboard",
+        drawerLabel : "Clipboard"
+      }}/>
       
     </Drawer>
   )
