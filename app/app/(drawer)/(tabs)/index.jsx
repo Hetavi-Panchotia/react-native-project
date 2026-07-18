@@ -1,99 +1,125 @@
 import { useRouter } from "expo-router";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import { MaterialIcons } from "@expo/vector-icons";
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 
 export default function Dashboard() {
   const router = useRouter();
 
-  const recentSurveys = [
-    {
-      id: "1",
-      site: "ABC Factory",
-      client: "Reliance",
-      priority: "High",
-      date: "18 July 2026",
-    },
-    {
-      id: "2",
-      site: "Green Farm",
-      client: "Adani",
-      priority: "Medium",
-      date: "17 July 2026",
-    },
-    {
-      id: "3",
-      site: "Solar Plant",
-      client: "Tata",
-      priority: "Low",
-      date: "16 July 2026",
-    },
-  ];
-
   const quickActions = [
     {
       title: "New Survey",
-      icon: "assignment",
-      route: "/new-survey",
-      color: "#43A047",
+      icon: "document-text-outline",
+      route: "/survey",
     },
     {
       title: "Camera",
-      icon: "photo-camera",
+      icon: "camera-outline",
       route: "/camera",
-      color: "#1976D2",
     },
     {
       title: "Contacts",
-      icon: "contacts",
+      icon: "people-outline",
       route: "/contacts",
-      color: "#8E24AA",
     },
     {
       title: "Location",
-      icon: "location-on",
+      icon: "location-outline",
       route: "/location",
-      color: "#FB8C00",
+    },
+  ];
+
+  const recentSurvey = [
+    {
+      id: 1,
+      site: "ABC Manufacturing",
+      client: "Reliance Industries",
+      priority: "High",
+      date: "18 Jul 2026",
+    },
+    {
+      id: 2,
+      site: "Solar Power Plant",
+      client: "Adani Green",
+      priority: "Medium",
+      date: "17 Jul 2026",
     },
   ];
 
   return (
     <ScrollView
       style={styles.container}
+      contentContainerStyle={{ paddingBottom: 30 }}
       showsVerticalScrollIndicator={false}
     >
       {/* Header */}
 
       <View style={styles.header}>
         <View>
-          <Text style={styles.welcome}>Welcome 👋</Text>
-          <Text style={styles.name}>Hetavi Panchotia</Text>
+          <Text style={styles.greeting}>Welcome Back</Text>
+
+          <Text style={styles.username}>
+            Hetavi 👋
+          </Text>
         </View>
 
-        <MaterialIcons
-          name="account-circle"
-          size={60}
-          color="#2E7D32"
-        />
+        <View style={styles.profile}>
+          <Ionicons
+            name="person"
+            size={26}
+            color="#fff"
+          />
+        </View>
       </View>
 
-      {/* Student Details */}
+      {/* Student Card */}
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Student Details</Text>
+        <Text style={styles.cardTitle}>
+          Student Details
+        </Text>
 
-        <Text style={styles.info}>📚 Smart Field Survey App</Text>
+        <View style={styles.row}>
+          <MaterialIcons
+            name="person"
+            size={20}
+            color="#6F4E37"
+          />
+          <Text style={styles.info}>
+            Hetavi Panchotia
+          </Text>
+        </View>
 
-        <Text style={styles.info}>🎓 Semester 2</Text>
+        <View style={styles.row}>
+          <Ionicons
+            name="school-outline"
+            size={20}
+            color="#6F4E37"
+          />
+          <Text style={styles.info}>
+            Semester 2
+          </Text>
+        </View>
 
-        <Text style={styles.info}>🏫 Swaminarayan University</Text>
+        <View style={styles.row}>
+          <Ionicons
+            name="business-outline"
+            size={20}
+            color="#6F4E37"
+          />
+          <Text style={styles.info}>
+            Swaminarayan University
+          </Text>
+        </View>
       </View>
 
       {/* Survey Count */}
 
       <View style={styles.countCard}>
-        <Text style={styles.countNumber}>12</Text>
+        <Text style={styles.count}>12</Text>
 
-        <Text style={styles.countText}>Today's Surveys</Text>
+        <Text style={styles.countLabel}>
+          Today's Surveys
+        </Text>
       </View>
 
       {/* Quick Actions */}
@@ -109,10 +135,10 @@ export default function Dashboard() {
             style={styles.actionCard}
             onPress={() => router.push(item.route)}
           >
-            <MaterialIcons
+            <Ionicons
               name={item.icon}
-              size={40}
-              color={item.color}
+              size={28}
+              color="#6F4E37"
             />
 
             <Text style={styles.actionText}>
@@ -128,22 +154,22 @@ export default function Dashboard() {
         Recent Surveys
       </Text>
 
-      {recentSurveys.map((survey) => (
+      {recentSurvey.map((item) => (
         <View
-          key={survey.id}
+          key={item.id}
           style={styles.surveyCard}
         >
-          <View>
+          <View style={{ flex: 1 }}>
             <Text style={styles.site}>
-              {survey.site}
+              {item.site}
             </Text>
 
             <Text style={styles.client}>
-              Client : {survey.client}
+              {item.client}
             </Text>
 
             <Text style={styles.date}>
-              {survey.date}
+              {item.date}
             </Text>
           </View>
 
@@ -152,16 +178,14 @@ export default function Dashboard() {
               styles.badge,
               {
                 backgroundColor:
-                  survey.priority === "High"
-                    ? "#E53935"
-                    : survey.priority === "Medium"
-                    ? "#FB8C00"
-                    : "#43A047",
+                  item.priority === "High"
+                    ? "#B85450"
+                    : "#C58B39",
               },
             ]}
           >
             <Text style={styles.badgeText}>
-              {survey.priority}
+              {item.priority}
             </Text>
           </View>
         </View>
@@ -173,70 +197,91 @@ export default function Dashboard() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F7F5",
-    padding: 18,
+    backgroundColor: "#F7F5F2",
+    paddingHorizontal: 18,
+    paddingTop: 55,
   },
 
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginTop: 20,
-    marginBottom: 20,
+    marginBottom: 25,
   },
 
-  welcome: {
-    fontSize: 18,
-    color: "#555",
+  greeting: {
+    fontSize: 15,
+    color: "#777777",
   },
 
-  name: {
-    fontSize: 28,
-    fontWeight: "bold",
-    color: "#2E7D32",
+  username: {
+    fontSize: 30,
+    fontWeight: "700",
+    color: "#2D2D2D",
+    marginTop: 2,
+  },
+
+  profile: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: "#6F4E37",
+    justifyContent: "center",
+    alignItems: "center",
   },
 
   card: {
     backgroundColor: "#fff",
+    borderRadius: 18,
     padding: 18,
-    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "#E8DED5",
     marginBottom: 18,
-    elevation: 3,
   },
 
   cardTitle: {
-    fontSize: 20,
-    fontWeight: "bold",
-    marginBottom: 10,
+    fontSize: 18,
+    fontWeight: "600",
+    marginBottom: 15,
+    color: "#2D2D2D",
+  },
+
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 12,
   },
 
   info: {
-    fontSize: 16,
-    marginBottom: 8,
+    marginLeft: 12,
+    fontSize: 15,
+    color: "#444",
   },
 
   countCard: {
-    backgroundColor: "#2E7D32",
-    borderRadius: 18,
-    padding: 25,
+    backgroundColor: "#6F4E37",
+    borderRadius: 20,
+    paddingVertical: 24,
     alignItems: "center",
     marginBottom: 25,
   },
 
-  countNumber: {
-    fontSize: 42,
-    fontWeight: "bold",
+  count: {
     color: "#fff",
+    fontSize: 40,
+    fontWeight: "700",
   },
 
-  countText: {
-    fontSize: 18,
-    color: "#fff",
+  countLabel: {
+    color: "#F7F5F2",
+    marginTop: 5,
+    fontSize: 16,
   },
 
   sectionTitle: {
-    fontSize: 22,
-    fontWeight: "bold",
+    fontSize: 20,
+    fontWeight: "600",
+    color: "#2D2D2D",
     marginBottom: 15,
   },
 
@@ -248,55 +293,60 @@ const styles = StyleSheet.create({
   },
 
   actionCard: {
-    width: "47%",
+    width: "48%",
     backgroundColor: "#fff",
-    borderRadius: 16,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: "#E8DED5",
     alignItems: "center",
-    padding: 22,
-    marginBottom: 15,
-    elevation: 3,
+    paddingVertical: 22,
+    marginBottom: 14,
   },
 
   actionText: {
     marginTop: 12,
+    fontSize: 15,
     fontWeight: "600",
-    fontSize: 16,
+    color: "#2D2D2D",
   },
 
   surveyCard: {
     backgroundColor: "#fff",
-    borderRadius: 16,
-    padding: 18,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: "#E8DED5",
+    padding: 16,
+    marginBottom: 14,
     flexDirection: "row",
-    justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 15,
-    elevation: 2,
   },
 
   site: {
-    fontSize: 18,
-    fontWeight: "bold",
+    fontSize: 16,
+    fontWeight: "600",
+    color: "#2D2D2D",
   },
 
   client: {
-    color: "#555",
     marginTop: 4,
+    color: "#777",
   },
 
   date: {
-    color: "#888",
-    marginTop: 5,
+    marginTop: 6,
+    color: "#999",
+    fontSize: 13,
   },
 
   badge: {
     paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingVertical: 7,
     borderRadius: 20,
   },
 
   badgeText: {
     color: "#fff",
-    fontWeight: "bold",
+    fontWeight: "600",
+    fontSize: 13,
   },
 });
