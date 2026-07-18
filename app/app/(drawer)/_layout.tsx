@@ -29,6 +29,11 @@ export default function DrawerLayout(){
         title : "Survey Preview",
         drawerLabel : "Survey Preview"
       }}/>
+
+      <Drawer.Screen name="settings" options={{
+        title : "Settings",
+        drawerLabel : "Settings"
+      }}/>
       
     </Drawer>
   )
