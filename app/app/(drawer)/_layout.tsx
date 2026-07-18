@@ -15,9 +15,9 @@ export default function DrawerLayout(){
         title : "Contacts",
         drawerLabel : "Contacts"
       }}/>
-      <Drawer.Screen name="survey" options={{
-        title : "Survey",
-        drawerLabel : "New Survey"
+      <Drawer.Screen name="location" options={{
+        title : "Location",
+        drawerLabel : "Location"
       }}/>
       
     </Drawer>

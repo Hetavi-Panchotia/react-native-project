@@ -8,7 +8,7 @@ export default function Dashboard() {
   const quickActions = [
     {
       title: "New Survey",
-      icon: "document-text-outline",
+      icon: "add-outline",
       route: "/survey",
     },
     {
@@ -24,7 +24,7 @@ export default function Dashboard() {
     {
       title: "Location",
       icon: "location-outline",
-      route: "/location",
+      route: "../location",
     },
   ];
 
@@ -58,7 +58,7 @@ export default function Dashboard() {
           <Text style={styles.greeting}>Welcome Back</Text>
 
           <Text style={styles.username}>
-            Hetavi 👋
+            Hetavi
           </Text>
         </View>
 
