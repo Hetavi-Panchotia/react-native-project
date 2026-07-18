@@ -1,0 +1,21 @@
+import { Drawer } from 'expo-router/drawer';
+import React from 'react';
+
+export default function DrawerLayout(){
+  return (
+    <Drawer>
+      <Drawer.Screen name="(tabs)" />
+
+      <Drawer.Screen name="camera" options={{
+        title : "Camera",
+        drawerLabel : "Camera"
+      }} />
+
+      <Drawer.Screen name="contacts" options={{
+        title : "Contacts",
+        drawerLabel : "Contacts"
+      }}/>
+      
+    </Drawer>
+  )
+}
