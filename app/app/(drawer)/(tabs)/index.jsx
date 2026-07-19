@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View, Image } from "react-native";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 
 export default function Dashboard() {
@@ -31,7 +31,7 @@ export default function Dashboard() {
   const recentSurvey = [
     {
       id: 1,
-      site: "ABC Manufacturing",
+      site: "Crude Manufacturing",
       client: "Reliance Industries",
       priority: "High",
       date: "18 Jul 2026",
@@ -63,10 +63,9 @@ export default function Dashboard() {
         </View>
 
         <View style={styles.profile}>
-          <Ionicons
-            name="person"
-            size={26}
-            color="#fff"
+          <Image
+            source={require('@/assets/images/cat 2.jpg')}
+            style={{ width: 40, height: 40, borderRadius: 20 }}
           />
         </View>
       </View>

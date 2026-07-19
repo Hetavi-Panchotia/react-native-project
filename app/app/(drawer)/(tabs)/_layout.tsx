@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
+import AntDesign from '@expo/vector-icons/AntDesign';
 
 import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
@@ -38,10 +39,10 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="Survey History"
+        name="surveyHistory"
         options={{
           title: 'Survey History',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="clock.fill" color={color} />,
+          tabBarIcon: ({ color }) => <AntDesign size={28} name="history" color={color} />,
         }}
         />
     </Tabs>

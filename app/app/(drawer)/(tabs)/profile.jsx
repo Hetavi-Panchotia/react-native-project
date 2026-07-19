@@ -3,6 +3,7 @@ import {
   StyleSheet,
   Text,
   View,
+  Image,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -23,10 +24,9 @@ export default function ProfileScreen() {
 
       <View style={styles.profileCard}>
         <View style={styles.avatar}>
-          <Ionicons
-            name="person"
-            size={55}
-            color="#fff"
+          <Image
+            source={require('@/assets/images/cat 2.jpg')}
+            style={{ width: 80, height: 80, borderRadius: 40 }}
           />
         </View>
 
